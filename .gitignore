@@ -41,3 +41,7 @@ desktop.ini
 .idea/
 *.swp
 *~
+
+# Python cache
+__pycache__/
+*.py[cod]

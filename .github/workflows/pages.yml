@@ -33,6 +33,7 @@ jobs:
       - name: Build site artifact
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
         run: bash scripts/build-site.sh _site
 
       - name: Upload Pages artifact

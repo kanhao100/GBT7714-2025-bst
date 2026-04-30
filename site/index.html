@@ -19,6 +19,7 @@
     <meta name="twitter:title" content="GB/T 7714-2025 BibTeX 样式文件">
     <meta name="twitter:description" content="顺序编码制 GB/T 7714-2025 .bst，兼容 natbib 数字引用。">
     <link rel="stylesheet" href="site.css">
+    __ANALYTICS_SCRIPT__
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -38,7 +39,7 @@
         <a class="brand" href="#top">GB/T 7714-2025 BST</a>
         <nav aria-label="主导航">
           <a href="#download">下载</a>
-          <a href="#standards">标准资料</a>
+          <a href="#standards-detail">标准资料</a>
           <a href="#differences">差异</a>
           <a href="#usage">用法</a>
           <a href="#types">类型</a>
@@ -59,19 +60,38 @@
           </p>
           <div class="actions" id="download">
             <a class="button primary" href="gbt7714-2025.bst" download>下载 gbt7714-2025.bst</a>
-            <a class="button" href="README.md">查看 README</a>
+            <a class="button github" href="__REPO_URL__" target="_blank" rel="noopener">GitHub 仓库</a>
+            <a class="star-badge" href="__REPO_URL__/stargazers" target="_blank" rel="noopener" aria-label="Star this repository on GitHub">
+              <img src="https://img.shields.io/github/stars/__REPO_SLUG__?style=social" alt="GitHub Stars">
+            </a>
+            <a class="button" href="README.html">查看 README</a>
             <a class="button" href="tests/2025/bst-2025-appendix-test.bib">查看测试 BibTeX</a>
           </div>
-          <div class="standard-cards" id="standards">
-            <a class="standard-card" href="docs/GBT7714-2015_manual_ocr.md">
-              <span class="tag">GB/T 7714-2015</span>
-              <strong>2015 标准资料</strong>
-              <span>用于对照 2015 版规则、附录示例和既有 bst 输出。</span>
+          <div class="feature-grid" aria-label="主要入口">
+            <a class="feature-card" href="#standards-detail">
+              <span class="tag">标准文件阅读</span>
+              <strong>2015 / 2025 标准资料</strong>
+              <span>打开带目录的标准阅读页面，适合检索条款和附录示例。</span>
             </a>
-            <a class="standard-card featured" href="docs/gbt7714-2025-ocr/GBT7714-2025-merged.md">
-              <span class="tag">GB/T 7714-2025</span>
-              <strong>2025 标准资料</strong>
-              <span>用于核对 2025 版文献类型、著录格式和附录 B 示例。</span>
+            <a class="feature-card featured" href="gbt7714-2025.bst" download>
+              <span class="tag">BST 下载</span>
+              <strong>gbt7714-2025.bst</strong>
+              <span>顺序编码制 BibTeX 样式文件，兼容 natbib 数字引用。</span>
+            </a>
+            <a class="feature-card" href="docs/2015-vs-2025.html">
+              <span class="tag">差异比较</span>
+              <strong>2015 与 2025 差异</strong>
+              <span>按姓名、文献类型、在线资源和 PID 等实现点对照。</span>
+            </a>
+            <a class="feature-card" href="docs/review-skill.html">
+              <span class="tag">审查 Skill</span>
+              <strong>2025 合规审查</strong>
+              <span>按 GB/T 7714-2025 对姓名、类型、在线资源、PID、日志和 PDF 输出逐项核查。</span>
+            </a>
+            <a class="feature-card" href="__REPO_URL__" target="_blank" rel="noopener">
+              <span class="tag">GitHub / Star</span>
+              <strong>关注仓库更新</strong>
+              <span>进入 GitHub 仓库，Star 后便于跟踪后续修正和发布。</span>
             </a>
           </div>
           <dl class="summary">
@@ -109,13 +129,13 @@
           <section id="why">
             <h2>为什么需要 2025 版 bst</h2>
             <p>
-              GB/T 7714-2025 的变化不止标点调整。对 BibTeX 样式实现而言，关键变化集中在作者姓名大小写、
-              在线资源类型、永久标识符和新资源类型拆分上。若仍将所有在线资源统一处理为 <code>[EB/OL]</code>，
-              期刊、报告、专利、地图、数据集和预印本的本体类型会被覆盖。
+              GB/T 7714-2025 已发布，标准资料标注的发布日期为 2025-12-02，实施日期为 2026-07-01。
+              高校论文模板、期刊投稿模板和科研写作流程会陆续从 2015 版切换到 2025 版，BibTeX 样式文件需要同步适配。
             </p>
             <p>
-              本样式保留传统 <code>\bibliographystyle{gbt7714-2025}</code> 使用方式，当前覆盖论文写作中常见的
-              顺序编码制需求；著者-出版年制不属于当前阶段范围。
+              2025 版对作者姓名大小写、在线资源类型、永久标识符和新资源类型拆分都有实质变化。若仍将所有在线资源统一处理为
+              <code>[EB/OL]</code>，期刊、报告、专利、地图、数据集和预印本的本体类型会被覆盖。本样式保留传统
+              <code>\bibliographystyle{gbt7714-2025}</code> 使用方式，当前覆盖论文写作中常见的顺序编码制需求。
             </p>
           </section>
 
@@ -123,7 +143,7 @@
             <h2>标准资料入口</h2>
             <p>
               页面收录两版标准资料，便于检索规则条款、比对附录示例和核查 bst 输出。
-              标准 PDF 与页图属于本地复核资料，默认不随 GitHub Pages 发布。
+              标准 PDF 和中间图片属于本地复核资料，默认不随 GitHub Pages 发布。
             </p>
             <table>
               <thead>
@@ -136,12 +156,12 @@
               <tbody>
                 <tr>
                   <td>GB/T 7714-2015</td>
-                  <td><a href="docs/GBT7714-2015_manual_ocr.md">打开 2015 标准资料</a></td>
+                  <td><a href="standards/gbt7714-2015.html">打开 2015 标准资料</a></td>
                   <td>对照 2015 版著录规则、代码表和既有样式行为。</td>
                 </tr>
                 <tr>
                   <td>GB/T 7714-2025</td>
-                  <td><a href="docs/gbt7714-2025-ocr/GBT7714-2025-merged.md">打开 2025 标准资料</a></td>
+                  <td><a href="standards/gbt7714-2025.html">打开 2025 标准资料</a></td>
                   <td>核查 2025 版文献类型、附录 B 示例、PID 与在线资源规则。</td>
                 </tr>
               </tbody>
@@ -211,7 +231,7 @@
               </tbody>
             </table>
             <p>
-              完整规则差异见 <a href="docs/2015-vs-2025.md">docs/2015-vs-2025.md</a>。
+              完整规则差异见 <a href="docs/2015-vs-2025.html">docs/2015-vs-2025.html</a>。
             </p>
           </section>
 
@@ -297,15 +317,14 @@ bash tests/2015/bst-appendix-test.sh
 bash tests/2015/bst-natbib-check.sh</code></pre>
             <p>
               测试产物输出到 <code>build/</code>。实现过程和 PDF 抽查记录见
-              <a href="docs/implementation-notes.md">docs/implementation-notes.md</a>。
+              <a href="docs/implementation-notes.html">docs/implementation-notes.html</a>。
             </p>
           </section>
 
           <section id="analytics">
             <h2>访问统计</h2>
             <p>
-              页面使用轻量访问量徽章记录访问次数，不引入后端服务。需要地理分布图时，可替换为 ClustrMaps、
-              Umami 或其他站点统计脚本。
+              页面使用轻量访问量徽章显示公开点击数；配置 GoatCounter 后，可查看最近几天访问趋势、来源地区和来源页面，不需要自建统计后端。
             </p>
             <div class="stats-card" aria-label="访问量统计">
               <span class="map-mark" aria-hidden="true"></span>
@@ -316,6 +335,9 @@ bash tests/2015/bst-natbib-check.sh</code></pre>
                   alt="访问量统计"
                   loading="lazy"
                 >
+                <div class="stats-actions">
+                  __ANALYTICS_PANEL__
+                </div>
               </div>
             </div>
           </section>
@@ -326,11 +348,11 @@ bash tests/2015/bst-natbib-check.sh</code></pre>
               <tbody>
                 <tr>
                   <td>2015 标准资料</td>
-                  <td><a href="docs/GBT7714-2015_manual_ocr.md">打开 2015 标准资料</a></td>
+                  <td><a href="standards/gbt7714-2015.html">打开 2015 标准资料</a></td>
                 </tr>
                 <tr>
                   <td>2025 标准资料</td>
-                  <td><a href="docs/gbt7714-2025-ocr/GBT7714-2025-merged.md">打开 2025 标准资料</a></td>
+                  <td><a href="standards/gbt7714-2025.html">打开 2025 标准资料</a></td>
                 </tr>
                 <tr>
                   <td>2025 样式文件</td>
@@ -342,15 +364,23 @@ bash tests/2015/bst-natbib-check.sh</code></pre>
                 </tr>
                 <tr>
                   <td>项目说明</td>
-                  <td><a href="README.md">README.md</a></td>
+                  <td><a href="README.html">README.html</a></td>
+                </tr>
+                <tr>
+                  <td>差异比较</td>
+                  <td><a href="docs/2015-vs-2025.html">打开 2015/2025 差异比较</a></td>
+                </tr>
+                <tr>
+                  <td>审查 Skill</td>
+                  <td><a href="docs/review-skill.html">打开样式审查清单</a></td>
+                </tr>
+                <tr>
+                  <td>实现审查记录</td>
+                  <td><a href="docs/implementation-notes.html">打开实现问题清单与 PDF 抽查记录</a></td>
                 </tr>
                 <tr>
                   <td>2025 回归测试</td>
                   <td><a href="tests/2025/bst-2025-appendix-test.tex">tests/2025/bst-2025-appendix-test.tex</a></td>
-                </tr>
-                <tr>
-                  <td>辅助脚本</td>
-                  <td><a href="scripts/index.html">scripts/</a></td>
                 </tr>
               </tbody>
             </table>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GB/T 7714-2025 审查"
+  short_description: "审查 BibTeX 输出是否符合 2025 国标"
+  default_prompt: "Use $gbt7714-2025-review to audit this BibTeX style output against GB/T 7714-2025."
