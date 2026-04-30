@@ -1,0 +1,30 @@
+\documentclass[UTF8]{ctexart}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+
+\Urlmuskip=0mu plus 1mu\relax
+
+\title{GB/T 7714-2015 natbib Check}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+正文引用测试：
+普通图书\cite{a1-book-zh}，
+联机图书\cite{a1-book-en-ol}，
+学位论文\cite{a4-thesis-zh-ol}，
+专利文献\cite{a5-patent-zh-ol}，
+期刊论文\cite{a8-article-zh-ol}，
+电子资源\cite{a10-online-noauthor}。
+
+连续压缩测试：
+\cite{a1-book-zh,a1-book-zh-translator,a1-book-en-ol,a1-book-en-ol-sl}。
+
+\bibliographystyle{gbt7714-2015}
+\bibliography{bst-appendix-test}
+
+\end{document}

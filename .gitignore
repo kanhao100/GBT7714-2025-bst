@@ -1,0 +1,43 @@
+# Build outputs
+/build/
+/_site/
+/review-pages/
+
+# LaTeX generated files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.xdv
+
+# Local reference binaries generated from standards.
+# Keep Markdown notes in docs/, but do not publish heavy/copyright-sensitive files by default.
+docs/**/*.pdf
+docs/**/*.png
+docs/**/manifest.json
+docs/GBT7714-2015-crops
+docs/GBT7714-2015-images
+
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

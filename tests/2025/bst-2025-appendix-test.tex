@@ -1,0 +1,67 @@
+\documentclass[UTF8]{ctexart}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+
+\Urlmuskip=0mu\relax
+\emergencystretch=2em
+
+\title{GB/T 7714-2025 Appendix B BibTeX Regression Test}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+本文按 GB/T 7714--2025 附录 B 的文献类型组织测试条目，用于人工比对
+\texttt{gbt7714-2025.bst} 的顺序编码制输出。
+
+\section*{Appendix B Coverage}
+
+\subsection*{B.1 图书}
+\nocite{b1-book-zh,b1-book-zh-edition,b1-book-en,b1-book-en-ol}
+
+\subsection*{B.2 图书中的析出文献}
+\nocite{b2-inbook-zh,b2-inbook-zh-ol,b2-inbook-en}
+
+\subsection*{B.3 连续出版物}
+\nocite{b3-periodical-zh,b3-periodical-en,b3-periodical-ol}
+
+\subsection*{B.4 连续出版物中的析出文献}
+\nocite{b4-article-zh,b4-newspaper-zh,b4-article-zh-ol,b4-article-en,b4-article-en-ol-doi,b4-pinyin-full}
+
+\subsection*{B.5 会议录}
+\nocite{b5-proceedings-zh,b5-inproceedings-zh,b5-proceedings-ol,b5-inproceedings-en-ol}
+
+\subsection*{B.6 学位论文}
+\nocite{b6-thesis-zh,b6-thesis-zh-ol,b6-thesis-en-ol}
+
+\subsection*{B.7 报告}
+\nocite{b7-report-zh-ol,b7-report-number-ol,b7-report-en,b7-report-en-ol}
+
+\subsection*{B.8 标准}
+\nocite{b8-standard-zh,b8-standard-zh-ol,b8-standard-en}
+
+\subsection*{B.9 专利}
+\nocite{b9-patent-zh,b9-patent-zh-ol,b9-patent-en-ol}
+
+\subsection*{B.10 网站、网页}
+\nocite{b10-website-chinaxiv,b10-webpage-luxun,b10-webpage-calis,b10-webpage-noauthor,b10-website-loc,b10-webpage-britannica}
+
+\subsection*{B.11 档案}
+\nocite{b11-archive-zh,b11-archive-zh-ol,b11-archive-noauthor-ol}
+
+\subsection*{B.12 地图}
+\nocite{b12-map-zh,b12-map-zh-2,b12-map-zh-ol,b12-map-atlas,b12-map-en,b12-map-inbook}
+
+\subsection*{B.13 数据集}
+\nocite{b13-dataset-zh,b13-dataset-glacier,b13-dataset-cstr-url,b13-dataset-doi-cstr,b13-dataset-ihme,b13-dataset-pinyin}
+
+\subsection*{B.14 预印本}
+\nocite{b14-preprint-chinaxiv,b14-preprint-pssxiv,b14-preprint-biorxiv,b14-preprint-arxiv,b14-preprint-extra}
+
+\bibliographystyle{gbt7714-2025}
+\bibliography{bst-2025-appendix-test}
+
+\end{document}

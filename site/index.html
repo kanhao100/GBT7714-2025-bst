@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GB/T 7714-2025 BibTeX 样式文件（bst）| natbib 顺序编码制参考文献</title>
+    <meta
+      name="description"
+      content="GB/T 7714-2025 BibTeX .bst 样式文件，支持 natbib 数字引用、顺序编码制、网页 EB/OL、数据集 DS/OL、预印本 PP/OL、地图 CM/OL 和永久标识符 PID。"
+    >
+    <meta name="keywords" content="GB/T 7714-2025,BibTeX,bst,natbib,参考文献,顺序编码制,DS/OL,PP/OL,EB/OL,中国国标参考文献">
+    <link rel="canonical" href="__SITE_URL__">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="GB/T 7714-2025 BibTeX 样式文件（bst）">
+    <meta property="og:description" content="面向 GB/T 7714-2025 的 BibTeX 样式文件，覆盖 natbib 数字引用、在线资源、数据集、预印本和 PID。">
+    <meta property="og:url" content="__SITE_URL__">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="GB/T 7714-2025 BibTeX 样式文件">
+    <meta name="twitter:description" content="顺序编码制 GB/T 7714-2025 .bst，兼容 natbib 数字引用。">
+    <link rel="stylesheet" href="site.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "GB/T 7714-2025 BibTeX Style",
+        "description": "A BibTeX .bst style for GB/T 7714-2025 numeric references with natbib compatibility.",
+        "codeRepository": "__REPO_URL__",
+        "url": "__SITE_URL__",
+        "programmingLanguage": "BibTeX style",
+        "license": "https://www.latex-project.org/lppl/"
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap topbar">
+        <a class="brand" href="#top">GB/T 7714-2025 BST</a>
+        <nav aria-label="主导航">
+          <a href="#download">下载</a>
+          <a href="#differences">差异</a>
+          <a href="#usage">用法</a>
+          <a href="#types">类型</a>
+          <a href="#tests">测试</a>
+          <a href="#docs">文档</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">BibTeX .bst / natbib / numeric references</p>
+          <h1>GB/T 7714-2025 BibTeX 样式文件</h1>
+          <p class="lead">
+            一个面向 GB/T 7714-2025 的顺序编码制参考文献样式，目标是在传统 BibTeX 工作流中支持
+            <code>natbib[numbers]</code>、网页与网站、档案、地图、数据集、预印本和永久标识符。
+          </p>
+          <div class="actions" id="download">
+            <a class="button primary" href="gbt7714-2025.bst" download>下载 gbt7714-2025.bst</a>
+            <a class="button" href="README.md">查看 README</a>
+            <a class="button" href="tests/2025/bst-2025-appendix-test.bib">查看测试 BibTeX</a>
+          </div>
+          <dl class="summary">
+            <div>
+              <dt>引用体系</dt>
+              <dd>顺序编码制 numeric / unsrt</dd>
+            </div>
+            <div>
+              <dt>LaTeX 兼容</dt>
+              <dd>BibTeX + natbib + xurl</dd>
+            </div>
+            <div>
+              <dt>当前阶段</dt>
+              <dd>2025 附录 B 抽样回归通过</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="wrap layout">
+        <aside class="toc" aria-label="页面目录">
+          <p>页面目录</p>
+          <a href="#why">为什么需要</a>
+          <a href="#differences">2015 与 2025 差异</a>
+          <a href="#usage">快速用法</a>
+          <a href="#fields">字段接口</a>
+          <a href="#types">文献类型</a>
+          <a href="#tests">测试与质量</a>
+          <a href="#docs">资料入口</a>
+        </aside>
+
+        <div class="content">
+          <section id="why">
+            <h2>为什么需要 2025 版 bst</h2>
+            <p>
+              GB/T 7714-2025 不只是把 2015 版改几个标点。对 BibTeX 样式实现来说，真正的变化集中在作者姓名大小写、
+              在线资源类型、永久标识符和新资源类型拆分上。继续把所有在线资源都降级成 <code>[EB/OL]</code>，
+              会把期刊、报告、专利、地图、数据集和预印本的本体类型丢掉。
+            </p>
+            <p>
+              本项目保留传统 <code>\bibliographystyle{gbt7714-2025}</code> 使用方式，先解决论文中最常见的
+              顺序编码制需求；著者-出版年制不在当前第一阶段范围内。
+            </p>
+          </section>
+
+          <section id="differences">
+            <h2>GB/T 7714-2015 与 2025 的主要差异</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>主题</th>
+                  <th>2015 常见输出</th>
+                  <th>2025 目标输出</th>
+                  <th>对 .bst 的影响</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>西文姓名</td>
+                  <td><code>EINSTEIN A</code></td>
+                  <td><code>Einstein A</code></td>
+                  <td>关闭姓氏全大写，保留西文正常大小写。</td>
+                </tr>
+                <tr>
+                  <td>汉语拼音姓名</td>
+                  <td><code>LI Jiangning</code></td>
+                  <td><code>Li Jiangning</code></td>
+                  <td>支持 <code>language = {pinyin}</code> 一类输入。</td>
+                </tr>
+                <tr>
+                  <td><code>EB</code> 语义</td>
+                  <td>电子公告或泛化电子资源</td>
+                  <td>网站、网页</td>
+                  <td><code>@online</code>、<code>@website</code>、<code>@webpage</code> 输出 <code>[EB/OL]</code>。</td>
+                </tr>
+                <tr>
+                  <td>在线图书、期刊、报告等</td>
+                  <td>容易统一成 <code>[EB/OL]</code></td>
+                  <td><code>[M/OL]</code>、<code>[J/OL]</code>、<code>[R/OL]</code> 等</td>
+                  <td>在线属性附着到本体类型，而不是替换本体类型。</td>
+                </tr>
+                <tr>
+                  <td>数据集</td>
+                  <td>支持不足或混入电子资源</td>
+                  <td><code>[DS/OL]</code></td>
+                  <td>新增 <code>@dataset</code>，处理平台、版本、日期、URL、PID。</td>
+                </tr>
+                <tr>
+                  <td>预印本</td>
+                  <td>常写作 <code>[EB/OL]</code> 或 <code>[J/OL]</code></td>
+                  <td><code>[PP/OL]</code></td>
+                  <td>新增 <code>@preprint</code>，覆盖 ChinaXiv、arXiv 等场景。</td>
+                </tr>
+                <tr>
+                  <td>地图</td>
+                  <td><code>CM</code> 规则不完整</td>
+                  <td><code>[CM]</code> / <code>[CM/OL]</code></td>
+                  <td>新增比例尺、尺寸和在线地图处理。</td>
+                </tr>
+                <tr>
+                  <td>永久标识符</td>
+                  <td>以 DOI 为主</td>
+                  <td>PID，含 DOI、CSTR、URN 等</td>
+                  <td>统一处理 <code>doi</code>、<code>cstr</code>、<code>urn</code>、<code>pid</code> 字段。</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              完整规则差异见 <a href="docs/2015-vs-2025.md">docs/2015-vs-2025.md</a>。
+            </p>
+          </section>
+
+          <section id="usage">
+            <h2>快速用法</h2>
+            <p>把 <code>gbt7714-2025.bst</code> 放在论文主文件同目录，或放入 TeX 可搜索路径：</p>
+            <pre><code>\usepackage[numbers,sort&amp;compress]{natbib}
+\usepackage{xurl}
+
+\bibliographystyle{gbt7714-2025}
+\bibliography{refs}</code></pre>
+            <p>
+              <code>xurl</code> 用于改善长 URL 断行；样式文件只负责参考文献条目内容。
+            </p>
+          </section>
+
+          <section id="fields">
+            <h2>字段接口</h2>
+            <p>除 BibTeX 常见字段外，2025 样式增加了若干兼容字段：</p>
+            <pre><code>pid        = {...}
+cstr       = {...}
+urn        = {...}
+platform   = {...}
+scale      = {...}
+size       = {...}
+archive_no = {...}
+holder     = {...}
+eventtitle = {...}
+eventyear  = {...}
+language   = {pinyin}</code></pre>
+          </section>
+
+          <section id="types">
+            <h2>支持的 2025 文献类型</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>BibTeX 类型</th>
+                  <th>输出标识</th>
+                  <th>典型用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>@online</code> / <code>@website</code> / <code>@webpage</code></td>
+                  <td><code>[EB/OL]</code></td>
+                  <td>网站、网页、无作者网页。</td>
+                </tr>
+                <tr>
+                  <td><code>@archive</code></td>
+                  <td><code>[A]</code> / <code>[A/OL]</code></td>
+                  <td>档案、档案号、收藏机构。</td>
+                </tr>
+                <tr>
+                  <td><code>@map</code></td>
+                  <td><code>[CM]</code> / <code>[CM/OL]</code></td>
+                  <td>纸质地图、在线地图、地图析出文献。</td>
+                </tr>
+                <tr>
+                  <td><code>@dataset</code></td>
+                  <td><code>[DS/OL]</code></td>
+                  <td>科学数据集、平台发布数据、CSTR/DOI 数据。</td>
+                </tr>
+                <tr>
+                  <td><code>@preprint</code></td>
+                  <td><code>[PP/OL]</code></td>
+                  <td>ChinaXiv、arXiv、bioRxiv 等预印本。</td>
+                </tr>
+                <tr>
+                  <td><code>@standard</code> / <code>@techreport</code> / <code>@patent</code> / <code>@mastersthesis</code> / <code>@phdthesis</code></td>
+                  <td><code>[S]</code> / <code>[R]</code> / <code>[P]</code> / <code>[D]</code></td>
+                  <td>标准、报告、专利、学位论文的 2025 独立格式。</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="tests">
+            <h2>测试与质量</h2>
+            <p>仓库内保留 2025 附录 B 抽样测试和 2015 基线测试：</p>
+            <pre><code>bash tests/2025/bst-2025-appendix-test.sh
+bash tests/2015/bst-appendix-test.sh
+bash tests/2015/bst-natbib-check.sh</code></pre>
+            <p>
+              测试产物输出到 <code>build/</code>。实现过程和 PDF 抽查记录见
+              <a href="docs/implementation-notes.md">docs/implementation-notes.md</a>。
+            </p>
+          </section>
+
+          <section id="docs">
+            <h2>资料入口</h2>
+            <table>
+              <tbody>
+                <tr>
+                  <td>2025 样式文件</td>
+                  <td><a href="gbt7714-2025.bst">gbt7714-2025.bst</a></td>
+                </tr>
+                <tr>
+                  <td>2015 基线文件</td>
+                  <td><a href="gbt7714-2015.bst">gbt7714-2015.bst</a></td>
+                </tr>
+                <tr>
+                  <td>项目说明</td>
+                  <td><a href="README.md">README.md</a></td>
+                </tr>
+                <tr>
+                  <td>2025 回归测试</td>
+                  <td><a href="tests/2025/bst-2025-appendix-test.tex">tests/2025/bst-2025-appendix-test.tex</a></td>
+                </tr>
+                <tr>
+                  <td>2025 OCR 整合稿</td>
+                  <td><a href="docs/gbt7714-2025-ocr/GBT7714-2025-merged.md">docs/gbt7714-2025-ocr/GBT7714-2025-merged.md</a></td>
+                </tr>
+                <tr>
+                  <td>辅助脚本</td>
+                  <td><a href="scripts/index.html">scripts/</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

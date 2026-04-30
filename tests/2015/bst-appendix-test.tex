@@ -1,0 +1,54 @@
+\documentclass[UTF8]{ctexart}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+
+\Urlmuskip=0mu plus 1mu\relax
+
+\title{GB/T 7714-2015 Appendix A BibTeX Regression Test}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+本文按附录 A.1--A.10 的类别组织测试条目，用于人工比对
+\texttt{gbt7714-2015.bst} 的输出是否与标准示例一致。
+
+\section*{Appendix A Coverage}
+
+\subsection*{A.1 普通图书}
+\nocite{a1-book-zh,a1-book-zh-translator,a1-book-zh-edition,a1-book-en-ol,a1-book-en-ol-sl}
+
+\subsection*{A.2 论文集、会议录}
+\nocite{a2-collection-zh,a2-proceedings-zh-org,a2-proceedings-zh,a2-proceedings-zh-ol,a2-proceedings-en}
+
+\subsection*{A.3 报告}
+\nocite{a3-report-gov-ol,a3-report-number-ol,a3-report-en-sl,a3-report-us,a3-report-who}
+
+\subsection*{A.4 学位论文}
+\nocite{a4-thesis-zh-ol,a4-thesis-zh-ol-2,a4-thesis-en}
+
+\subsection*{A.5 专利文献}
+\nocite{a5-patent-zh,a5-patent-zh-ol,a5-patent-en-ol}
+
+\subsection*{A.6 标准文献}
+\nocite{a6-standard-zh,a6-standard-broadcast,a6-standard-zh-ol,a6-standard-en-ol}
+
+\subsection*{A.7 专著中析出的文献}
+\nocite{a7-incollection-zh,a7-conference-zh,a7-standard-incollection,a7-incollection-zh-ol,a7-conference-en}
+
+\subsection*{A.8 期刊中析出的文献}
+\nocite{a8-article-zh,a8-article-zh-ol,a8-article-en,a8-article-en-issue,a8-article-en-ol-doi,a8-article-en-ol}
+
+\subsection*{A.9 报纸中析出的文献}
+\nocite{a9-newspaper-zh,a9-newspaper-zh-2,a9-newspaper-zh-ol-2,a9-newspaper-zh-ol}
+
+\subsection*{A.10 电子资源}
+\nocite{a10-online-zh,a10-online-zh-2,a10-online-org,a10-online-noauthor}
+
+\bibliographystyle{gbt7714-2015}
+\bibliography{bst-appendix-test}
+
+\end{document}
