@@ -181,6 +181,48 @@ h3 {
   color: #ffffff;
 }
 
+.standard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.standard-card {
+  display: grid;
+  gap: 0.38rem;
+  min-height: 138px;
+  padding: 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.standard-card.featured {
+  border-color: var(--accent);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.standard-card strong {
+  font-size: 1.12rem;
+}
+
+.standard-card span:last-child {
+  color: var(--muted);
+}
+
+.tag {
+  width: fit-content;
+  padding: 0.12rem 0.46rem;
+  border-radius: 4px;
+  background: var(--surface-soft);
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
 .summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -284,6 +326,40 @@ tbody tr:last-child td {
   border-bottom: 0;
 }
 
+.stats-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(17, 100, 102, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(17, 100, 102, 0.08) 1px, transparent 1px),
+    var(--surface);
+  background-size: 18px 18px;
+}
+
+.map-mark {
+  width: 58px;
+  height: 38px;
+  border: 2px solid var(--accent);
+  border-radius: 50% 42% 48% 40%;
+  background:
+    radial-gradient(circle at 28% 46%, var(--accent) 0 3px, transparent 4px),
+    radial-gradient(circle at 62% 34%, var(--accent) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 64%, var(--accent) 0 2px, transparent 3px),
+    rgba(17, 100, 102, 0.06);
+}
+
+.stats-card strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
 td:first-child,
 th:first-child {
   width: 23%;
@@ -315,6 +391,10 @@ th:first-child {
   }
 
   .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .standard-cards {
     grid-template-columns: 1fr;
   }
 }

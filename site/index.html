@@ -6,14 +6,14 @@
     <title>GB/T 7714-2025 BibTeX 样式文件（bst）| natbib 顺序编码制参考文献</title>
     <meta
       name="description"
-      content="GB/T 7714-2025 BibTeX .bst 样式文件，支持 natbib 数字引用、顺序编码制、网页 EB/OL、数据集 DS/OL、预印本 PP/OL、地图 CM/OL 和永久标识符 PID。"
+      content="GB/T 7714-2025 BibTeX .bst 样式文件与 GB/T 7714-2015、2025 标准资料，支持 natbib 数字引用、顺序编码制、EB/OL、DS/OL、PP/OL、CM/OL 和 PID。"
     >
-    <meta name="keywords" content="GB/T 7714-2025,BibTeX,bst,natbib,参考文献,顺序编码制,DS/OL,PP/OL,EB/OL,中国国标参考文献">
+    <meta name="keywords" content="GB/T 7714-2025,GB/T 7714-2015,BibTeX,bst,natbib,参考文献,顺序编码制,DS/OL,PP/OL,EB/OL,中国国标参考文献,标准资料">
     <link rel="canonical" href="__SITE_URL__">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:title" content="GB/T 7714-2025 BibTeX 样式文件（bst）">
-    <meta property="og:description" content="面向 GB/T 7714-2025 的 BibTeX 样式文件，覆盖 natbib 数字引用、在线资源、数据集、预印本和 PID。">
+    <meta property="og:description" content="GB/T 7714-2025 BibTeX 样式文件，附 2015/2025 标准资料、差异说明和回归测试。">
     <meta property="og:url" content="__SITE_URL__">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="GB/T 7714-2025 BibTeX 样式文件">
@@ -24,7 +24,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         "name": "GB/T 7714-2025 BibTeX Style",
-        "description": "A BibTeX .bst style for GB/T 7714-2025 numeric references with natbib compatibility.",
+        "description": "A BibTeX .bst style for GB/T 7714-2025 numeric references with natbib compatibility and standard notes for GB/T 7714-2015/2025.",
         "codeRepository": "__REPO_URL__",
         "url": "__SITE_URL__",
         "programmingLanguage": "BibTeX style",
@@ -38,6 +38,7 @@
         <a class="brand" href="#top">GB/T 7714-2025 BST</a>
         <nav aria-label="主导航">
           <a href="#download">下载</a>
+          <a href="#standards">标准资料</a>
           <a href="#differences">差异</a>
           <a href="#usage">用法</a>
           <a href="#types">类型</a>
@@ -53,13 +54,25 @@
           <p class="eyebrow">BibTeX .bst / natbib / numeric references</p>
           <h1>GB/T 7714-2025 BibTeX 样式文件</h1>
           <p class="lead">
-            一个面向 GB/T 7714-2025 的顺序编码制参考文献样式，目标是在传统 BibTeX 工作流中支持
-            <code>natbib[numbers]</code>、网页与网站、档案、地图、数据集、预印本和永久标识符。
+            面向 GB/T 7714-2025 的顺序编码制参考文献样式，适用于传统 BibTeX 工作流，
+            支持 <code>natbib[numbers]</code>、网站与网页、档案、地图、数据集、预印本和永久标识符。
           </p>
           <div class="actions" id="download">
             <a class="button primary" href="gbt7714-2025.bst" download>下载 gbt7714-2025.bst</a>
             <a class="button" href="README.md">查看 README</a>
             <a class="button" href="tests/2025/bst-2025-appendix-test.bib">查看测试 BibTeX</a>
+          </div>
+          <div class="standard-cards" id="standards">
+            <a class="standard-card" href="docs/GBT7714-2015_manual_ocr.md">
+              <span class="tag">GB/T 7714-2015</span>
+              <strong>2015 标准资料</strong>
+              <span>用于对照 2015 版规则、附录示例和既有 bst 输出。</span>
+            </a>
+            <a class="standard-card featured" href="docs/gbt7714-2025-ocr/GBT7714-2025-merged.md">
+              <span class="tag">GB/T 7714-2025</span>
+              <strong>2025 标准资料</strong>
+              <span>用于核对 2025 版文献类型、著录格式和附录 B 示例。</span>
+            </a>
           </div>
           <dl class="summary">
             <div>
@@ -82,11 +95,13 @@
         <aside class="toc" aria-label="页面目录">
           <p>页面目录</p>
           <a href="#why">为什么需要</a>
+          <a href="#standards-detail">标准资料</a>
           <a href="#differences">2015 与 2025 差异</a>
           <a href="#usage">快速用法</a>
           <a href="#fields">字段接口</a>
           <a href="#types">文献类型</a>
           <a href="#tests">测试与质量</a>
+          <a href="#analytics">访问统计</a>
           <a href="#docs">资料入口</a>
         </aside>
 
@@ -94,14 +109,43 @@
           <section id="why">
             <h2>为什么需要 2025 版 bst</h2>
             <p>
-              GB/T 7714-2025 不只是把 2015 版改几个标点。对 BibTeX 样式实现来说，真正的变化集中在作者姓名大小写、
-              在线资源类型、永久标识符和新资源类型拆分上。继续把所有在线资源都降级成 <code>[EB/OL]</code>，
-              会把期刊、报告、专利、地图、数据集和预印本的本体类型丢掉。
+              GB/T 7714-2025 的变化不止标点调整。对 BibTeX 样式实现而言，关键变化集中在作者姓名大小写、
+              在线资源类型、永久标识符和新资源类型拆分上。若仍将所有在线资源统一处理为 <code>[EB/OL]</code>，
+              期刊、报告、专利、地图、数据集和预印本的本体类型会被覆盖。
             </p>
             <p>
-              本项目保留传统 <code>\bibliographystyle{gbt7714-2025}</code> 使用方式，先解决论文中最常见的
-              顺序编码制需求；著者-出版年制不在当前第一阶段范围内。
+              本样式保留传统 <code>\bibliographystyle{gbt7714-2025}</code> 使用方式，当前覆盖论文写作中常见的
+              顺序编码制需求；著者-出版年制不属于当前阶段范围。
             </p>
+          </section>
+
+          <section id="standards-detail">
+            <h2>标准资料入口</h2>
+            <p>
+              页面收录两版标准资料，便于检索规则条款、比对附录示例和核查 bst 输出。
+              标准 PDF 与页图属于本地复核资料，默认不随 GitHub Pages 发布。
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>标准版本</th>
+                  <th>标准资料</th>
+                  <th>主要用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>GB/T 7714-2015</td>
+                  <td><a href="docs/GBT7714-2015_manual_ocr.md">打开 2015 标准资料</a></td>
+                  <td>对照 2015 版著录规则、代码表和既有样式行为。</td>
+                </tr>
+                <tr>
+                  <td>GB/T 7714-2025</td>
+                  <td><a href="docs/gbt7714-2025-ocr/GBT7714-2025-merged.md">打开 2025 标准资料</a></td>
+                  <td>核查 2025 版文献类型、附录 B 示例、PID 与在线资源规则。</td>
+                </tr>
+              </tbody>
+            </table>
           </section>
 
           <section id="differences">
@@ -173,7 +217,7 @@
 
           <section id="usage">
             <h2>快速用法</h2>
-            <p>把 <code>gbt7714-2025.bst</code> 放在论文主文件同目录，或放入 TeX 可搜索路径：</p>
+            <p><code>gbt7714-2025.bst</code> 可放在论文主文件同目录，或放入 TeX 可搜索路径：</p>
             <pre><code>\usepackage[numbers,sort&amp;compress]{natbib}
 \usepackage{xurl}
 
@@ -247,7 +291,7 @@ language   = {pinyin}</code></pre>
 
           <section id="tests">
             <h2>测试与质量</h2>
-            <p>仓库内保留 2025 附录 B 抽样测试和 2015 基线测试：</p>
+            <p>仓库保留 2025 附录 B 抽样测试和 2015 基线测试：</p>
             <pre><code>bash tests/2025/bst-2025-appendix-test.sh
 bash tests/2015/bst-appendix-test.sh
 bash tests/2015/bst-natbib-check.sh</code></pre>
@@ -257,10 +301,37 @@ bash tests/2015/bst-natbib-check.sh</code></pre>
             </p>
           </section>
 
+          <section id="analytics">
+            <h2>访问统计</h2>
+            <p>
+              页面使用轻量访问量徽章记录访问次数，不引入后端服务。需要地理分布图时，可替换为 ClustrMaps、
+              Umami 或其他站点统计脚本。
+            </p>
+            <div class="stats-card" aria-label="访问量统计">
+              <span class="map-mark" aria-hidden="true"></span>
+              <div>
+                <strong>访问量</strong>
+                <img
+                  src="https://visitor-badge.laobi.icu/badge?page_id=gbt7714-2025-bst.site&left_text=visitors"
+                  alt="访问量统计"
+                  loading="lazy"
+                >
+              </div>
+            </div>
+          </section>
+
           <section id="docs">
             <h2>资料入口</h2>
             <table>
               <tbody>
+                <tr>
+                  <td>2015 标准资料</td>
+                  <td><a href="docs/GBT7714-2015_manual_ocr.md">打开 2015 标准资料</a></td>
+                </tr>
+                <tr>
+                  <td>2025 标准资料</td>
+                  <td><a href="docs/gbt7714-2025-ocr/GBT7714-2025-merged.md">打开 2025 标准资料</a></td>
+                </tr>
                 <tr>
                   <td>2025 样式文件</td>
                   <td><a href="gbt7714-2025.bst">gbt7714-2025.bst</a></td>
@@ -276,10 +347,6 @@ bash tests/2015/bst-natbib-check.sh</code></pre>
                 <tr>
                   <td>2025 回归测试</td>
                   <td><a href="tests/2025/bst-2025-appendix-test.tex">tests/2025/bst-2025-appendix-test.tex</a></td>
-                </tr>
-                <tr>
-                  <td>2025 OCR 整合稿</td>
-                  <td><a href="docs/gbt7714-2025-ocr/GBT7714-2025-merged.md">docs/gbt7714-2025-ocr/GBT7714-2025-merged.md</a></td>
                 </tr>
                 <tr>
                   <td>辅助脚本</td>
