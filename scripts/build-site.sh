@@ -149,23 +149,29 @@ Allow: /
 Sitemap: ${SITE_URL}sitemap.xml
 EOF_ROBOTS
 
-cat > "${OUT}/sitemap.xml" <<EOF_SITEMAP
+{
+cat <<EOF_SITEMAP
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE_URL}</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}gbt7714-2025.bst</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}README.html</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}standards/gbt7714-2015.html</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}standards/gbt7714-2025.html</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}docs/2015-vs-2025.html</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}docs/review-skill.html</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}docs/implementation-notes.html</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}skills/gbt7714-2025-review/SKILL.html</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}skills/gbt7714-2025-review/references/review-checklist.html</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}tests/2025/bst-2025-appendix-test.tex</loc><lastmod>${lastmod}</lastmod></url>
-  <url><loc>${SITE_URL}tests/2025/bst-2025-appendix-test.bib</loc><lastmod>${lastmod}</lastmod></url>
+EOF_SITEMAP
+while IFS= read -r file; do
+  rel="${file#${OUT}/}"
+  case "${rel}" in
+    404.html|*.md/index.html)
+      continue
+      ;;
+  esac
+  if [[ "${rel}" = "index.html" ]]; then
+    loc="${SITE_URL}"
+  else
+    loc="${SITE_URL}${rel}"
+  fi
+  printf '  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' "${loc}" "${lastmod}"
+done < <(find "${OUT}" -type f \( -name '*.html' -o -name '*.bst' -o -path '*/tests/2025/*.tex' -o -path '*/tests/2025/*.bib' \) -print | sort)
+cat <<EOF_SITEMAP
 </urlset>
 EOF_SITEMAP
+} > "${OUT}/sitemap.xml"
 
 echo "Built site at ${OUT}"
 echo "SITE_URL=${SITE_URL}"

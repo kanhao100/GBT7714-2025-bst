@@ -58,8 +58,31 @@ def inline_markup(text: str) -> str:
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link_repl, escaped)
 
 
+def meta_description(md: str) -> str:
+    body = strip_frontmatter(md)
+    body = re.sub(r"```.*?```", " ", body, flags=re.DOTALL)
+    body = re.sub(r"<!--.*?-->", " ", body, flags=re.DOTALL)
+    body = re.sub(r"^#+\s+", "", body, flags=re.MULTILINE)
+    body = re.sub(r"`([^`]+)`", r"\1", body)
+    body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", body)
+    body = re.sub(r"[|*_>#-]+", " ", body)
+    body = re.sub(r"\s+", " ", body).strip()
+    if len(body) <= 150:
+        return body or "GB/T 7714-2025 BibTeX 样式项目文档。"
+    return body[:147].rstrip() + "..."
+
+
 def split_table_row(row: str) -> list[str]:
     return [cell.strip() for cell in row.strip().strip("|").split("|")]
+
+
+def looks_like_table_row(row: str) -> bool:
+    stripped = row.strip()
+    if not stripped:
+        return False
+    if "|" not in stripped:
+        return False
+    return len(split_table_row(stripped)) >= 2
 
 
 def is_table_separator(row: str) -> bool:
@@ -67,7 +90,7 @@ def is_table_separator(row: str) -> bool:
     return bool(cells) and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells)
 
 
-def auto_heading_level(line: str, in_contents: bool) -> int | None:
+def auto_heading_level(line: str, in_contents: bool, standard_text: bool = False) -> int | None:
     stripped = line.strip()
     if not stripped or in_contents:
         return None
@@ -75,6 +98,8 @@ def auto_heading_level(line: str, in_contents: bool) -> int | None:
         return 2
     if stripped.startswith("附录 "):
         return 2
+    if standard_text and not standard_heading_title(stripped):
+        return None
     if re.match(r"^\d+\s+\S", stripped):
         return 2
     if re.match(r"^\d+\.\d+\s+\S", stripped):
@@ -88,7 +113,43 @@ def auto_heading_level(line: str, in_contents: bool) -> int | None:
     return None
 
 
-def render_markdown(md: str, auto_numbered_headings: bool = False) -> tuple[str, list[tuple[int, str, str]]]:
+def standard_heading_title(line: str) -> bool:
+    stripped = line.strip()
+    if stripped in {"前言", "参考文献"}:
+        return True
+    if stripped.startswith("附录 "):
+        return True
+    if re.match(r"^[A-Z]\.\d+(\.\d+)?\s+\S", stripped):
+        return "。" not in stripped and len(stripped) <= 48
+    if re.match(r"^\d+(\.\d+){0,2}\s+\S", stripped):
+        return "。" not in stripped and len(stripped) <= 48
+    return False
+
+
+def format_standard_line(stripped: str) -> str:
+    if stripped.startswith("表"):
+        return f'<p class="standard-caption">{inline_markup(stripped)}</p>'
+    if stripped.startswith("示例"):
+        return f'<p class="standard-example">{inline_markup(stripped)}</p>'
+    if stripped.startswith("注"):
+        return f'<p class="standard-note">{inline_markup(stripped)}</p>'
+    dash_match = re.match(r"^(——)(.+)$", stripped)
+    if dash_match:
+        return f'<p class="standard-dash"><span>{dash_match.group(1)}</span>{inline_markup(dash_match.group(2))}</p>'
+    alpha_match = re.match(r"^([a-z]\))\s*(.+)$", stripped)
+    if alpha_match:
+        return f'<p class="standard-alpha"><span>{alpha_match.group(1)}</span>{inline_markup(alpha_match.group(2))}</p>'
+    clause_match = re.match(r"^(\d+(?:\.\d+)+)\s+(.+)$", stripped)
+    if clause_match and not standard_heading_title(stripped):
+        return f'<p class="standard-clause"><strong>{html.escape(clause_match.group(1))}</strong>{inline_markup(clause_match.group(2))}</p>'
+    return f'<p class="standard-text-line">{inline_markup(stripped)}</p>'
+
+
+def render_markdown(
+    md: str,
+    auto_numbered_headings: bool = False,
+    standard_text: bool = False,
+) -> tuple[str, list[tuple[int, str, str]]]:
     used: set[str] = set()
     toc: list[tuple[int, str, str]] = []
     out: list[str] = []
@@ -102,8 +163,14 @@ def render_markdown(md: str, auto_numbered_headings: bool = False) -> tuple[str,
     def flush_paragraph() -> None:
         nonlocal paragraph
         if paragraph:
-            text = " ".join(part.strip() for part in paragraph if part.strip())
-            out.append(f"<p>{inline_markup(text)}</p>")
+            if standard_text:
+                for part in paragraph:
+                    stripped_part = part.strip()
+                    if stripped_part:
+                        out.append(format_standard_line(stripped_part))
+            else:
+                text = " ".join(part.strip() for part in paragraph if part.strip())
+                out.append(f"<p>{inline_markup(text)}</p>")
             paragraph = []
 
     def flush_table() -> None:
@@ -191,7 +258,7 @@ def render_markdown(md: str, auto_numbered_headings: bool = False) -> tuple[str,
             out.append("<hr>")
             continue
 
-        if stripped.startswith("|") and stripped.endswith("|"):
+        if looks_like_table_row(stripped):
             flush_paragraph()
             close_list()
             table_rows.append(stripped)
@@ -233,7 +300,7 @@ def render_markdown(md: str, auto_numbered_headings: bool = False) -> tuple[str,
             out.append(f'<p class="standard-line">{inline_markup(stripped)}</p>')
             continue
 
-        level = auto_heading_level(stripped, in_contents) if auto_numbered_headings else None
+        level = auto_heading_level(stripped, in_contents, standard_text) if auto_numbered_headings else None
         if level:
             flush_paragraph()
             flush_table()
@@ -256,7 +323,11 @@ def render_markdown(md: str, auto_numbered_headings: bool = False) -> tuple[str,
             out.append(f"<li>{inline_markup(item)}</li>")
             continue
 
-        paragraph.append(stripped)
+        if standard_text:
+            paragraph.append(stripped)
+            flush_paragraph()
+        else:
+            paragraph.append(stripped)
 
     flush_paragraph()
     flush_table()
@@ -281,7 +352,12 @@ def source_path_for(md_path: Path, out_root: Path) -> str:
 def render_page(title: str, md_path: Path, out_root: Path) -> str:
     md = strip_frontmatter(md_path.read_text(encoding="utf-8"))
     parts = md_path.relative_to(out_root).parts
-    body, toc = render_markdown(md, auto_numbered_headings="standards" in parts)
+    is_standard_page = "standards" in parts and md_path.name.startswith("gbt7714-")
+    body, toc = render_markdown(
+        md,
+        auto_numbered_headings="standards" in parts,
+        standard_text=is_standard_page,
+    )
     toc_links = "\n".join(
         f'<a class="level-{level}" href="#{heading_id}">{html.escape(label)}</a>'
         for level, label, heading_id in toc
@@ -293,13 +369,23 @@ def render_page(title: str, md_path: Path, out_root: Path) -> str:
     if "standards" in parts:
         nav_label = "标准资料导航"
         toc_label = "标准目录"
+        page_type = "article"
     elif "tests" in parts:
         nav_label = "测试文档导航"
         toc_label = "测试文档目录"
+        page_type = "article"
+    elif "skills" in parts:
+        nav_label = "审查 Skill 导航"
+        toc_label = "Skill 目录"
+        page_type = "article"
     else:
         nav_label = "文档导航"
         toc_label = "文档目录"
+        page_type = "article"
     source_path = html.escape(source_path_for(md_path, out_root), quote=True)
+    html_rel = md_path.with_suffix(".html").relative_to(out_root).as_posix()
+    canonical_url = f"__SITE_URL__{html.escape(html_rel, quote=True)}"
+    description = html.escape(meta_description(md), quote=True)
     has_h1 = re.search(r"^#\s+.+$", md, flags=re.MULTILINE) is not None
     article_title = "" if has_h1 else f"<h1>{html.escape(title)}</h1>"
     empty_toc = '<span class="muted-note">本文档没有可用标题目录。</span>'
@@ -309,9 +395,17 @@ def render_page(title: str, md_path: Path, out_root: Path) -> str:
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{html.escape(title)}</title>
+    <meta name="description" content="{description}">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="{canonical_url}">
+    <meta property="og:type" content="{page_type}">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="{html.escape(title, quote=True)}">
+    <meta property="og:description" content="{description}">
+    <meta property="og:url" content="{canonical_url}">
     <link rel="stylesheet" href="{prefix}site.css">
   </head>
-  <body class="standard-page">
+  <body class="standard-page{' standard-text-page' if is_standard_page else ''}">
     <header class="site-header">
       <div class="wrap topbar">
         <a class="brand" href="{prefix}index.html">GB/T 7714-2025 BST</a>

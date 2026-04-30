@@ -501,6 +501,74 @@ tbody tr:last-child td {
   margin-top: 0.26rem;
 }
 
+.standard-text-line,
+.standard-clause,
+.standard-example,
+.standard-note,
+.standard-caption,
+.standard-alpha,
+.standard-dash {
+  margin-top: 0.48rem;
+}
+
+.standard-text-page .standard-document {
+  max-width: 960px;
+}
+
+.standard-text-page .standard-document h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.standard-text-page .standard-document h3 {
+  margin-top: 1.45rem;
+  color: var(--accent-dark);
+}
+
+.standard-text-page .standard-document h4 {
+  margin-top: 1.1rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.standard-clause strong {
+  margin-right: 0.45rem;
+  color: var(--accent-dark);
+}
+
+.standard-caption {
+  margin-top: 1rem;
+  color: var(--text);
+  font-weight: 700;
+  text-align: center;
+}
+
+.standard-example {
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+  font-family: var(--mono-font);
+  font-size: 0.94rem;
+  white-space: pre-wrap;
+}
+
+.standard-note {
+  color: var(--muted);
+}
+
+.standard-alpha,
+.standard-dash {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.45rem;
+}
+
+.standard-alpha span,
+.standard-dash span {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
 .page-marker {
   margin: 1.5rem 0 0.7rem;
   color: var(--muted);
