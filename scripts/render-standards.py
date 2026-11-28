@@ -9,6 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RENDER_DIRS = ("standards", "docs", "tests", "skills")
+# README 头部使用的居中 HTML（标题、徽章、链接行）。仅放行单独成行的 <div> 标签
+# 和 <p align="center">...</p> 行，其余 HTML 仍然被转义。
+RAW_HTML_LINE = re.compile(r'^(?:</?div\b[^>]*>|<p\s+align="center">.*</p>)$')
 
 
 def slugify(text: str, used: set[str]) -> str:
@@ -62,6 +65,8 @@ def meta_description(md: str) -> str:
     body = strip_frontmatter(md)
     body = re.sub(r"```.*?```", " ", body, flags=re.DOTALL)
     body = re.sub(r"<!--.*?-->", " ", body, flags=re.DOTALL)
+    body = re.sub(r'^<p\s+align="center">.*</p>$', " ", body, flags=re.MULTILINE)
+    body = re.sub(r"</?div\b[^>]*>", " ", body)
     body = re.sub(r"^#+\s+", "", body, flags=re.MULTILINE)
     body = re.sub(r"`([^`]+)`", r"\1", body)
     body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", body)
@@ -243,6 +248,13 @@ def render_markdown(
 
         if in_code:
             out.append(html.escape(line))
+            continue
+
+        if not standard_text and RAW_HTML_LINE.match(stripped):
+            flush_paragraph()
+            flush_table()
+            close_list()
+            out.append(stripped)
             continue
 
         if not stripped:

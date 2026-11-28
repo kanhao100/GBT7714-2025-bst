@@ -475,6 +475,22 @@ tbody tr:last-child td {
   margin-bottom: 1.2rem;
 }
 
+.standard-document div[align="center"] {
+  text-align: center;
+}
+
+.standard-document div[align="center"] h1 {
+  margin: 0 0 0.8rem;
+}
+
+.standard-document div[align="center"] p {
+  margin: 0.6rem 0;
+}
+
+.standard-document div[align="center"] img {
+  vertical-align: middle;
+}
+
 .standard-document h2 {
   margin-top: 2rem;
 }

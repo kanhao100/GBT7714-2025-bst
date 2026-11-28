@@ -1,16 +1,14 @@
+<div align="center">
+
 # GB/T 7714-2025 BibTeX Style
 
-面向 GB/T 7714-2025 的 BibTeX `.bst` 参考文献样式，当前优先交付顺序编码制（numeric / unsrt）版本，并兼容 `natbib` 数字引用。
+面向 GB/T 7714-2025 的 BibTeX `.bst` 参考文献样式，顺序编码制（numeric / unsrt）优先，兼容 `natbib` 数字引用。
 
-## 快速入口
+<p align="center"><a href="https://github.com/kanhao100/GBT7714-2025-bst/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/kanhao100/GBT7714-2025-bst/pages.yml?branch=main&amp;label=pages" alt="Pages 部署状态"></a> <a href="https://kanhao100.github.io/GBT7714-2025-bst/standards/gbt7714-2025.html"><img src="https://img.shields.io/badge/standard-GB%2FT_7714--2025-blue" alt="标准 GB/T 7714-2025"></a> <a href="https://kanhao100.github.io/GBT7714-2025-bst/gbt7714-2025.bst"><img src="https://img.shields.io/badge/style-numeric_%2F_unsrt-brightgreen" alt="顺序编码制 numeric / unsrt"></a> <a href="https://ctan.org/pkg/natbib"><img src="https://img.shields.io/badge/BibTeX-natbib_compatible-orange" alt="兼容 natbib"></a> <a href="https://github.com/kanhao100/GBT7714-2025-bst/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-LPPL--1.3c-lightgrey" alt="许可证 LPPL 1.3c"></a> <a href="https://github.com/kanhao100/GBT7714-2025-bst/commits/main"><img src="https://img.shields.io/github/last-commit/kanhao100/GBT7714-2025-bst" alt="最近提交"></a> <a href="https://github.com/kanhao100/GBT7714-2025-bst/stargazers"><img src="https://img.shields.io/github/stars/kanhao100/GBT7714-2025-bst?style=social" alt="GitHub Stars"></a></p>
 
-- 在线站点（推荐从这里开始）：[https://kanhao100.github.io/GBT7714-2025-bst/](https://kanhao100.github.io/GBT7714-2025-bst/)
-- 下载样式文件：[gbt7714-2025.bst](https://kanhao100.github.io/GBT7714-2025-bst/gbt7714-2025.bst)
-- GitHub 仓库（欢迎 Star、提 Issue）：[https://github.com/kanhao100/GBT7714-2025-bst](https://github.com/kanhao100/GBT7714-2025-bst)
-- 在线阅读 GB/T 7714-2025 标准资料（带目录）：[https://kanhao100.github.io/GBT7714-2025-bst/standards/gbt7714-2025.html](https://kanhao100.github.io/GBT7714-2025-bst/standards/gbt7714-2025.html)
-- 在线阅读 GB/T 7714-2015 标准资料（带目录）：[https://kanhao100.github.io/GBT7714-2025-bst/standards/gbt7714-2015.html](https://kanhao100.github.io/GBT7714-2025-bst/standards/gbt7714-2015.html)
-- 2015 与 2025 规则差异：[https://kanhao100.github.io/GBT7714-2025-bst/docs/2015-vs-2025.html](https://kanhao100.github.io/GBT7714-2025-bst/docs/2015-vs-2025.html)
-- 参考文献合规审查 skill：[https://kanhao100.github.io/GBT7714-2025-bst/skills/gbt7714-2025-review/SKILL.html](https://kanhao100.github.io/GBT7714-2025-bst/skills/gbt7714-2025-review/SKILL.html)
+<p align="center"><a href="https://kanhao100.github.io/GBT7714-2025-bst/"><b>打开站点</b></a> · <a href="https://kanhao100.github.io/GBT7714-2025-bst/gbt7714-2025.bst">下载 .bst</a> · <a href="https://kanhao100.github.io/GBT7714-2025-bst/standards/gbt7714-2025.html">2025 标准</a> · <a href="https://kanhao100.github.io/GBT7714-2025-bst/standards/gbt7714-2015.html">2015 标准</a> · <a href="https://kanhao100.github.io/GBT7714-2025-bst/docs/2015-vs-2025.html">差异说明</a> · <a href="https://kanhao100.github.io/GBT7714-2025-bst/skills/gbt7714-2025-review/SKILL.html">审查 Skill</a> · <a href="https://github.com/kanhao100/GBT7714-2025-bst">GitHub</a></p>
+
+</div>
 
 ## 使用方式
 
